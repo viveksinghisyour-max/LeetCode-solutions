@@ -1,32 +1,24 @@
 class Solution {
     public String convert(String s, int numRows) {
-       if (numRows == 1 || numRows >= s.length()) {
+        if(numRows==1 || numRows>=s.length())
+        {
             return s;
         }
-
-        int idx = 0, d = 1;
-        List<Character>[] rows = new ArrayList[numRows];
-        for (int i = 0; i < numRows; i++) {
-            rows[i] = new ArrayList<>();
-        }
-
-        for (char c : s.toCharArray()) {
-            rows[idx].add(c);
-            if (idx == 0) {
-                d = 1;
-            } else if (idx == numRows - 1) {
-                d = -1;
-            }
-            idx += d;
-        }
-
-        StringBuilder result = new StringBuilder();
-        for (List<Character> row : rows) {
-            for (char c : row) {
-                result.append(c);
+        int n=s.length();
+        char[]result=new char[n];
+        int cnt=0;
+        int cycleLen=2*numRows-2;
+        for(int i=0;i<numRows;i++)
+        {
+            for(int j=0;j+i<n;j+=cycleLen)
+            {
+                result[cnt++]=s.charAt(j+i);
+                if(i!=0 && i!=numRows-1&& j+cycleLen-i<n)
+                {
+                    result[cnt++]=s.charAt(j+cycleLen-i);
+                }
             }
         }
-
-        return result.toString();        
+        return new String(result);
     }
 }
